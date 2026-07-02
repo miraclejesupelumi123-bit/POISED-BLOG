@@ -1,0 +1,21 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "posts"
+    label: "Blog Posts"
+    folder: "posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "html"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Category", name: "category", widget: "select", options: ["Style Notes", "Reflections", "Shoe Guide", "Lagos Fashion", "KAIN Feature"] }
+      - { label: "Description", name: "description", widget: "string", hint: "Short summary shown on homepage" }
+      - { label: "Body", name: "body", widget: "markdown" }

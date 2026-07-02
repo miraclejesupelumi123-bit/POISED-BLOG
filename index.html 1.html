@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poised — A Journal of Style & Self</title>
+<meta name="description" content="A journal of style, presence, and the quiet confidence of dressing well — written from Lagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
+      }
+    });
+  }
+</script>
+<style>
+  :root {
+    --ivory: #EDE0D0;
+    --espresso: #2B1F18;
+    --burgundy: #6B4226;
+    --taupe: #8C7B68;
+    --line: #D9C7AE;
+    --gold: #C9A876;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ivory); color: var(--espresso); font-family: 'Inter', sans-serif; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; border-bottom: 1px solid var(--line); }
+  .nav-mark { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 36px; align-items: center; font-size: 14px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--taupe); }
+  .nav-links a:hover { color: var(--burgundy); }
+  .shop-link { background: var(--gold); color: var(--espresso) !important; padding: 8px 20px; border-radius: 100px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; transition: opacity 0.2s; }
+  .shop-link:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { padding: 100px 48px 80px; max-width: 920px; margin: 0 auto; text-align: center; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 24px; font-weight: 500; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(48px, 8vw, 92px); font-weight: 600; line-height: 1; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .swash { width: 180px; height: 14px; margin: 18px auto 32px; display: block; }
+  .hero p { font-size: 19px; color: var(--taupe); max-width: 540px; margin: 0 auto; font-style: italic; font-family: 'Playfair Display', serif; }
+
+  /* INTRO */
+  .intro { max-width: 680px; margin: 60px auto 100px; padding: 0 48px; text-align: center; font-size: 17px; }
+  .intro strong { color: var(--burgundy); }
+
+  /* POSTS */
+  .posts-section { max-width: 1040px; margin: 0 auto; padding: 0 48px 80px; }
+  .section-label { font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--taupe); margin-bottom: 36px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .posts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 56px; }
+  .post-card { cursor: pointer; }
+  .post-number { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); font-size: 15px; margin-bottom: 14px; display: block; }
+  .post-card h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; line-height: 1.25; margin-bottom: 12px; }
+  .post-card p { color: var(--taupe); font-size: 15px; margin-bottom: 16px; }
+  .read-more { font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--burgundy); border-bottom: 1px solid var(--burgundy); padding-bottom: 2px; display: inline-block; transition: opacity 0.2s; }
+  .post-card:hover .read-more { opacity: 0.6; }
+
+  /* FOLLOW STRIP */
+  .follow-strip { background: var(--espresso); padding: 80px 48px; }
+  .follow-inner { max-width: 840px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+  .follow-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .follow-text h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--ivory); margin-bottom: 12px; }
+  .follow-text p { color: #8C7B68; font-size: 15px; max-width: 380px; line-height: 1.6; }
+  .follow-actions { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+  .follow-btn { display: flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 100px; font-size: 14px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; transition: opacity 0.2s; white-space: nowrap; }
+  .follow-btn.primary { background: var(--gold); color: var(--espresso); }
+  .follow-btn.secondary { background: transparent; color: var(--ivory); border: 1px solid #3D2F27; }
+  .follow-btn:hover { opacity: 0.8; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--line); padding: 64px 48px 48px; text-align: center; background: var(--espresso); }
+  footer .footer-mark { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--ivory); margin-bottom: 8px; letter-spacing: 0.04em; }
+  footer > p { color: #8C7B68; font-size: 13px; margin-bottom: 48px; letter-spacing: 0.04em; }
+  .connect-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+  .connect-links { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 48px; }
+  .connect-links a { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #8C7B68; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .connect-links a:hover { color: var(--gold); }
+  .footer-divider { width: 40px; height: 1px; background: #3D2F27; margin: 0 auto 32px; }
+  .footer-bottom { font-size: 12px; color: #5A4840; letter-spacing: 0.04em; }
+
+  /* POST IMAGE */
+  .post-image { width: 100%; border-radius: 4px; margin: 32px 0 8px; }
+  .image-caption { font-size: 13px; color: var(--taupe); font-style: italic; margin-bottom: 32px; text-align: center; }
+  .shop-cta { display: inline-block; margin-top: 16px; background: var(--gold); color: var(--espresso) !important; padding: 10px 24px; border-radius: 100px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  @media (max-width: 640px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 16px; font-size: 12px; }
+    .hero { padding: 60px 24px 50px; }
+    .intro { padding: 0 24px; margin-bottom: 60px; }
+    .posts-section { padding: 0 24px 60px; }
+    .follow-strip { padding: 60px 24px; }
+    .follow-inner { flex-direction: column; text-align: center; }
+    .follow-text p { max-width: 100%; }
+    .follow-actions { width: 100%; }
+    .follow-btn { justify-content: center; }
+    .connect-links { gap: 24px; }
+    footer { padding: 48px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-mark">Poised</a>
+  <div class="nav-links">
+    <a href="index.html">Journal</a>
+    <a href="about.html">About</a>
+    <a href="https://wa.me/YOURNUMBER" class="shop-link" target="_blank">Shop KAIN</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">A Lagos Style Journal</div>
+  <h1>Poised</h1>
+  <svg class="swash" viewBox="0 0 180 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 10C30 2 50 2 70 8C90 14 110 2 135 6C155 9 165 4 178 4" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <p>On dressing with intention, carrying yourself well, and the quiet confidence that comes from both.</p>
+</section>
+
+<div class="intro">
+  <p>Poised is a journal about style as a form of <strong>self-respect</strong> — practical styling notes, honest reflections on confidence, and the everyday craft of putting yourself together, written from Lagos.</p>
+</div>
+
+<section class="posts-section">
+  <div class="section-label">Latest Entries</div>
+  <div class="posts-grid">
+    <a href="posts/first-entry.html" class="post-card">
+      <span class="post-number">Entry One</span>
+      <h3>Why I Started Poised</h3>
+      <p>An introduction — on style, self-presentation, and why I'm choosing to write about it here, openly, starting now.</p>
+      <span class="read-more">Read the entry</span>
+    </a>
+    <a href="posts/heels-guide.html" class="post-card">
+      <span class="post-number">Entry Two</span>
+      <h3>The Heel Rules: Choosing Pairs That Actually Last</h3>
+      <p>What to look for before you buy — leather quality, heel construction, and the small details Lagos heat punishes fastest.</p>
+      <span class="read-more">Read the entry</span>
+    </a>
+    <a href="posts/dressing-with-intention.html" class="post-card">
+      <span class="post-number">Entry Three</span>
+      <h3>Dressing With Intention, Not Just Occasion</h3>
+      <p>The difference between dressing for an event and dressing as a daily practice of self-respect.</p>
+      <span class="read-more">Read the entry</span>
+    </a>
+  </div>
+</section>
+
+<section class="follow-strip">
+  <div class="follow-inner">
+    <div class="follow-text">
+      <div class="follow-eyebrow">Stay Close</div>
+      <h2>Never Miss an Entry</h2>
+      <p>Follow along on Instagram or TikTok for styling notes, new entries, and the occasional look inside the KAIN edit.</p>
+    </div>
+    <div class="follow-actions">
+      <a href="https://instagram.com/YOURHANDLE" target="_blank" class="follow-btn primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+        Follow on Instagram
+      </a>
+      <a href="https://tiktok.com/@YOURHANDLE" target="_blank" class="follow-btn secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3v9.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M16 3c0 3 2 5 5 5"/></svg>
+        Follow on TikTok
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">Poised</div>
+  <p>A journal of style and self, written in Lagos.</p>
+  <div class="connect-label">Find Me Elsewhere</div>
+  <div class="connect-links">
+    <a href="https://instagram.com/YOURHANDLE" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a href="https://tiktok.com/@YOURHANDLE" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3v9.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M16 3c0 3 2 5 5 5"/></svg>
+      TikTok
+    </a>
+    <a href="https://wa.me/YOURNUMBER" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21l1.5-4.5A8 8 0 1 1 8.5 19.5L3 21z"/><path d="M9 10c.5 1 1.5 2.5 3 3"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://linktr.ee/YOURHANDLE" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+      Linktree
+    </a>
+    <a href="https://twitter.com/YOURHANDLE" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M4 20L20 4"/><path d="M20 4H15L4 20h5"/></svg>
+      X / Twitter
+    </a>
+    <a href="https://pinterest.com/YOURHANDLE" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3C7 3 3 7 3 12c0 3.9 2.4 7.2 5.8 8.6-.1-.8-.1-2 .2-2.9.3-1 1.9-8 1.9-8s-.5-1-.5-2.4c0-2.3 1.3-4 3.3-4 1.5 0 2.3 1.1 2.3 2.5 0 1.5-.9 3.7-1.4 5.8-.4 1.7.8 3 2.4 3 2.9 0 4.8-3.7 4.8-8 0-3.3-2.2-5.6-5.9-5.6C11.2 7 8 9.7 8 13.3c0 1.4.4 2.3 1 3 .1.1.1.3.1.5l-.4 1.5c-.1.2-.2.3-.5.2C6 17.8 5 15.7 5 13.3 5 8.7 8.9 5 13.9 5c4.1 0 7.1 3 7.1 7 0 5.3-2.9 9-6.9 9-1.4 0-2.7-.7-3.1-1.6l-.8 3c-.3 1-1 2.3-1.5 3.1.9.3 1.9.4 2.9.4 5 0 9-4 9-9s-4-9-9-9z"/></svg>
+      Pinterest
+    </a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">© 2026 Poised · Written in Lagos · <a href="https://wa.me/YOURNUMBER" target="_blank" style="color: var(--gold); text-decoration: none;">Shop KAIN →</a></div>
+</footer>
+
+</body>
+</html>
